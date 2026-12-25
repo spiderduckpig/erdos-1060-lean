@@ -1,0 +1,6 @@
+/.lake/
+/.lake-packages/
+/lake-packages/
+*.olean
+*.ilean
+*.trace

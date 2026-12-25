@@ -1,0 +1,79 @@
+version: v0.4
+project:
+  name: A conditional disproof of the bounds in Erdős problem 1060
+  description: >-
+    Let f(n) count positive integers k with k times its divisor sum equal to n.
+    We construct an admissible family of sixty polynomials in one variable.
+    Assuming the Bateman–Horn lower bound for this family alone, the limsup
+    of log f(n) times log log n divided by log n over positive multiplicities
+    is at least (log 2)/248. This contradicts both proposed bounds in Erdős
+    problem 1060. A positive power lower bound for the simultaneous prime
+    count along a subsequence already contradicts both. Infinitely many
+    simultaneous prime values alone imply unbounded multiplicity. The
+    prime-value assumptions remain open.
+  authors: [spiderduckpig]
+  responsible_maintainers: [spiderduckpig]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: [11A25, 11N32, 11N37]
+sources:
+  - title: A conditional disproof of the bounds in Erdős problem 1060
+    authors: [spiderduckpig]
+    id: https://github.com/spiderduckpig/erdos-1060-conditional/blob/8829d4a16aa9fd48f28613baf6e3573de33366e1/README.md
+    type: other
+    relationship: formalizes
+    note: >-
+      Mathematical source for the conditional theorem. The proof translates
+      the variable by 256 and checks the cleared polynomial identity by a
+      base expansion. The separate observation on primitive pairs is outside
+      the formal claim.
+  - title: Erdős problem 1060
+    id: https://www.erdosproblems.com/1060
+    type: web discussion
+    relationship: background
+    note: Both proposed bounds are negated under the stated hypothesis.
+  - title: Unsolved Problems in Number Theory, third edition, B11
+    authors: [Richard K. Guy]
+    id: https://doi.org/10.1007/978-0-387-26677-0
+    type: book
+    relationship: background
+    note: Source of the multiplicity questions.
+  - title: "The Bateman–Horn Conjecture: Heuristics, History, and Applications"
+    authors: [S. L. Aletheia-Zomlefer, Lenny Fukshansky, Stephan Ramon Garcia]
+    id: https://arxiv.org/abs/1807.08899
+    type: paper
+    relationship: background
+    note: Only the lower bound predicted for a single fixed tuple is assumed.
+  - title: Why universal feedback can overcount ambiguity
+    id: https://github.com/cubres/erdos-1060-research/blob/c039361f47e67e10a4672e7259e03868ed093cce/research/erdos1060_audit_20260907/inputs/erdos1060_handoff/source/chapters/bh.tex
+    type: other
+    relationship: background
+    note: >-
+      Earlier conditional two-cycle argument about the cost of recording
+      cycles. The present theorem bounds the actual multiplicity from below.
+  - title: On the Number of Solutions of kσ(k) = n
+    authors: [Scott Duke Kominers]
+    id: https://scottkom.com/assets/articles/Kominers_ksigmak.pdf
+    type: paper
+    relationship: background
+    note: Remark 4.2 describes the earlier construction using Mersenne primes.
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/6fbb54f24ccc2e64dcfaffc28c58950e377110d2/FormalConjectures/ErdosProblems/1060.lean
+    relationship: adapts
+    note: >-
+      Both target propositions are reproduced inside negations. This
+      development proves a conditional disproof. The positive-input count
+      agrees with the reference count at every positive target.
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        This was a human-AI collaboration.
+review:
+  status: machine-checked
+  notes: >-
+    The proof checks the finite data inside the kernel. The statement and
+    solution were compared in independent Lean imports. The solution uses
+    only propext, Classical.choice and Quot.sound. No independent human
+    review is claimed.
